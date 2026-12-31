@@ -1,4 +1,4 @@
-// swift-tools-version:5.0
+// swift-tools-version:6.0
 //
 //  SnapKit
 //
@@ -28,19 +28,19 @@ import PackageDescription
 let package = Package(
     name: "SnapKit",
     platforms: [
-        .iOS(.v10),
-        .macOS(.v10_11),
-        .tvOS(.v10)
+        .iOS(.v14),
+        .macOS(.v12),
+        .tvOS(.v14)
     ],
     products: [
         .library(name: "SnapKit", targets: ["SnapKit"]),
         .library(name: "SnapKit-Dynamic", type: .dynamic, targets: ["SnapKit"]),
     ],
     targets: [
-        .target(name: "SnapKit", path: "Sources"),
+        .target(name: "SnapKit", path: "Sources", resources: [.copy("PrivacyInfo.xcprivacy")]),
         .testTarget(name: "SnapKitTests", dependencies: ["SnapKit"]),
     ],
-    swiftLanguageVersions: [
+    swiftLanguageModes: [
         .v5
     ]
 )
